@@ -19,11 +19,7 @@ strengthened my understanding of OS fundamentals and security principles.
 
 ### Paper
 
-<div className="grid place-items-center">
-<object data="/Finding-Barrel-Report.pdf" type="application/pdf" width="700px" height="700px">
-    <embed src="/Finding-Barrel-Report.pdf">
-    </embed>
-</object>
-<a href="/Finding-Barrel-Report.pdf" className="text-white">Download PDF</a>
-</div>
+<object data="/Finding-Barrel-Report.pdf" type="application/pdf" aria-label="FindingBarrelOS report" className="hidden aspect-[3/4] w-full sm:block"></object>
+
+[Download PDF](/Finding-Barrel-Report.pdf)
 

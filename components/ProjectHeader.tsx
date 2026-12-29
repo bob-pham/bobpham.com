@@ -1,44 +1,7 @@
-"use client";
+import { formatDate } from "@/lib/format-date";
 import Image from "next/image";
-import Youtube from "react-youtube";
-import { Button } from "./ui/button";
-import TechCard from "./TechCard";
-
-const projects = "/projects/projects.png";
-
-function formatDate(startDate: string | undefined, endDate: string | undefined) {
-  if (!startDate) {
-    return "";
-  }
-
-  let date = new Date(startDate);
-  const mths = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
-  const start = `${mths[date.getMonth()]} ${date.getFullYear()}`;
-  let end = "Present";
-
-  if (endDate != null) {
-    date = new Date(endDate);
-    end = `${mths[date.getMonth()]} ${date.getFullYear()}`;
-  }
-
-  if (endDate === startDate) {
-    return start;
-  }
-  return `${start} - ${end}`;
-}
+import Icon from "./Icon";
+import TechList from "./TechList";
 
 export default function ProjectHeader({
   name,
@@ -51,53 +14,49 @@ export default function ProjectHeader({
 }: {
   name: string;
   logo?: string;
-  tech: string[];
+  tech?: string[];
   gitLink?: string;
   demo?: string;
   startDate?: string;
   endDate?: string;
 }) {
+  const dates = formatDate(startDate, endDate);
+
   return (
-    <div className="grid place-items-center w-full">
-      <h1 className="text-4xl font-bold text-center my-2 text-white">{name}</h1>
-      <Image
-        className="pb-4 px-4 max-h-96 w-auto place-self-center"
-        src={logo ? logo : projects}
-        alt={name}
-        width={300}
-        height={300}
-      />
-      <div className="grid place-items-center sm:w-1/2 w-3/4 border-opacity-50 place-self-center">
-        <a href={gitLink ? gitLink : "https://github.com/bob-pham"} target="_">
-          <Button className="border-white border m-8">
-            <Image
-              src="/logos/github_logo.png"
-              alt="Github"
-              width={20}
-              height={20}
-              className="bg-white rounded-full"
-            />
-            Github
-          </Button>
+    <header className="mb-8 space-y-4 border-b border-line pb-8">
+      {logo && (
+        <Image
+          src={logo}
+          alt=""
+          width={320}
+          height={320}
+          className="h-auto max-h-40 w-auto max-w-full rounded-lg"
+        />
+      )}
+      <h1 className="text-[clamp(1.5rem,6vw,2rem)] font-bold leading-tight">{name}</h1>
+      {dates && <p className="text-sm text-dim">{dates}</p>}
+      {tech && tech.length > 0 && <TechList tech={tech} />}
+      {gitLink && (
+        <a
+          href={gitLink}
+          target="_blank"
+          rel="noopener"
+          className="link inline-flex min-h-11 items-center gap-2 text-sm"
+        >
+          <Icon name="github" />
+          GitHub
         </a>
-        <div className="place-self-center flex space-x-4 m-0">
-          {tech.map((item: string) => (
-            <TechCard name={item} key={item} />
-          ))}
-        </div>
-        <div className="divider "></div>
-        {demo ? (
-          <div className="w-full align-self-center justify-self-center mb-10">
-            <Youtube
-              videoId={demo}
-              opts={{
-                width: "100%",
-              }}
-            />
-          </div>
-        ) : null}
-      </div>
-      <h4 className="text-lg text-white">{formatDate(startDate, endDate)}</h4>
-    </div>
+      )}
+      {demo && (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${demo}`}
+          title={`${name} demo video`}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="aspect-video w-full rounded-lg border border-line"
+        />
+      )}
+    </header>
   );
 }

@@ -1,46 +1,31 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
+import Markdown from "@/components/Markdown";
+import Prompt from "@/components/Prompt";
 import { getExperience, loadExperience } from "@/lib/experience";
-import { useMDXComponents } from "@/mdx-components";
-import remarkGfm from "remark-gfm";
-import rehypeStarryNight from "rehype-starry-night";
 
-function RenderMDX({ content }: { content: string }) {
-  const components = useMDXComponents();
+type Props = { params: Promise<{ slug: string }> };
+
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const experience = await loadExperience(slug);
+
   return (
-    <>
-    <MDXRemote
-      source={content}
-      components={components}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeStarryNight],
-        },
-      }}
-    />
-    </>
+    <article className="column">
+      <Prompt command={`cat experience/${slug}.md`} />
+      <Markdown source={experience.content} className="markdown-job" />
+    </article>
   );
 }
-
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const params2 = await params;
-  const experience = await loadExperience(params2.slug);
-  return <RenderMDX content={experience.content} />;
-}
-
 
 export async function generateStaticParams() {
   const jobs = await getExperience();
   return jobs.map((job) => ({ slug: job.slug }));
 }
 
-export const dynamicParams = false;
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const experience = await loadExperience(slug);
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const slug = await params;
-  const experience = await loadExperience(slug.slug);
-
-  return {
-    title: `Bob Pham - ${experience.data.title}`,
-  };
+  return { title: experience.data.title };
 }
+
+export const dynamicParams = false;

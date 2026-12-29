@@ -12,7 +12,7 @@ demoVideo: HjFphuleU8M
 gitLink: https://github.com/bob-pham/Hercules
 demoImages:
 - /projects/hercules/questpage.png
-- /projects/hercules/changeroomsscreenshot.png
+- /projects/hercules/changeroomscreenshot.png
 - /projects/hercules/home.png
 ---
 

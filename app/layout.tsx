@@ -1,23 +1,37 @@
-import NavBar from "@/components/NavBar";
+import "@wooorm/starry-night/style/both";
 import "./globals.css";
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+import Window from "@/components/Window";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+
+const nerd = localFont({
+  src: [
+    { path: "./fonts/JetBrainsMonoNerd-Regular.woff2", weight: "400" },
+    { path: "./fonts/JetBrainsMonoNerd-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-nerd",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Bob Pham - Portfolio", template: "%s - Bob Pham" },
+  description: "Bob Pham is a software engineer who builds reliable, high-performance systems.",
+  icons: { icon: "/terminal.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e8e8ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <link
-        rel="icon"
-        type="image/svg+xml"
-        href="/terminal.png"
-      />
-      <body className="prose h-[40rem] grid column-1 place-items-center w-full bg-zinc-950/[0.96] antialiased bg-grid-white/[0.02] relative overflow-x-hidden overflow-y-scroll z-0 min-h-screen min-w-full column-1 overflow-scroll max-w-full">
-        <main className="grid column-1 place-items-center w-full overflow-x-hidden overflow-y-scroll h-full min-h-screen columns-1  min-w-full max-w-full">
-          <NavBar className="top-2 z-10" />
-          {children}
-        </main>
+    <html lang="en" className={nerd.variable}>
+      <body>
+        <Window>{children}</Window>
       </body>
     </html>
   );

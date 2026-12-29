@@ -1,7 +1,7 @@
 ---
 title: Homework Manager
 description: Google Chrome extention homework manager, created entirely using vanilla JS - using a barebones framework I created
-link: maya 
+link: homework-manager 
 startDate: 03-01-2022
 endDate: 04-01-2022
 tech: 

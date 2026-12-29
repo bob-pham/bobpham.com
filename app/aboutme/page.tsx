@@ -1,40 +1,17 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { useMDXComponents } from "@/mdx-components";
-import remarkGfm from "remark-gfm";
-import rehypeStarryNight from "rehype-starry-night";
+import Markdown from "@/components/Markdown";
+import Prompt from "@/components/Prompt";
 import { loadTopLevel } from "@/lib/top-level";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
-function RenderMDX({ content }: { content: string }) {
-  const components = useMDXComponents();
-  try {
-  return (
-    <MDXRemote
-      source={content}
-      components={components}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeStarryNight],
-        },
-      }}
-    />
-  );
-  } catch (e) {
-    console.error(e);
-  }
-}
+export const metadata: Metadata = { title: "About Me" };
 
 export default async function Page() {
-  const project = await loadTopLevel("aboutme");
+  const about = await loadTopLevel("aboutme");
 
-  return <RenderMDX content={project.content} />;
+  return (
+    <div className="column">
+      <Prompt command="cat about.md" />
+      <Markdown source={about.content} />
+    </div>
+  );
 }
-export const metadata: Metadata = {
-  title: "Bob Pham - About Me",
-  description: "Bob Pham - About Me",
-  icons: {
-    icon: "/terminal.png",
-  },
-};
-

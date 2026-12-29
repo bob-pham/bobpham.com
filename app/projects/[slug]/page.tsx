@@ -1,47 +1,30 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { getProjects, loadProject } from "@/lib/projects";
-import { useMDXComponents } from "@/mdx-components";
-import remarkGfm from "remark-gfm";
-import rehypeStarryNight from "rehype-starry-night";
+import Markdown from "@/components/Markdown";
 import ProjectHeader from "@/components/ProjectHeader";
-import DemoCarousel from "@/components/DemoCarousel";
+import Prompt from "@/components/Prompt";
+import Screenshots from "@/components/Screenshots";
+import { getProjects, loadProject } from "@/lib/projects";
 
-function RenderMDX({ content }: { content: string }) {
-  const components = useMDXComponents();
-  return (
-    <MDXRemote
-      source={content}
-      components={components}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeStarryNight],
-        },
-      }}
-    />
-  );
-}
+type Props = { params: Promise<{ slug: string }> };
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const project = await loadProject(slug);
+  const { data, content } = await loadProject(slug);
 
   return (
-    <>
+    <article className="column">
+      <Prompt command={`cat projects/${slug}.md`} />
       <ProjectHeader
-        name={project.data.title}
-        logo={project.data.logo}
-        tech={project.data.tech}
-        gitLink={project.data.gitLink}
-        demo={project.data.demoVideo}
-        startDate={project.data.startDate}
-        endDate={project.data.endDate}
+        name={data.title}
+        logo={data.logo}
+        tech={data.tech}
+        gitLink={data.gitLink}
+        demo={data.demoVideo}
+        startDate={data.startDate}
+        endDate={data.endDate}
       />
-      <RenderMDX content={project.content} />
-      {project.data.demoImages && (
-        <DemoCarousel images={project.data.demoImages} />
-      )}
-    </>
+      <Markdown source={content} />
+      {data.demoImages && <Screenshots images={data.demoImages} name={data.title} />}
+    </article>
   );
 }
 
@@ -50,14 +33,11 @@ export async function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const slug = await params;
-  const project = await loadProject(slug.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const { data } = await loadProject(slug);
 
-  return {
-    title: `Bob Pham - ${project.data.title}`,
-    description: project.data.description ?? "A project on my site",
-  };
+  return { title: data.title, description: data.description ?? "A project on my site" };
 }
 
 export const dynamicParams = false;
