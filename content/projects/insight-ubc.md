@@ -12,7 +12,7 @@ tech:
 logo: /projects/insight_ubc/search_success.png
 demoVideo: HjFphuleU8M
 demoImages:
-- /projects/insight_ubc/add_page.png
+- /projects/insight_ubc/add page.png
 - /projects/insight_ubc/building_search.png
 - /projects/insight_ubc/course_avg.png
 - /projects/insight_ubc/search_success.png

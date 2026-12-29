@@ -21,9 +21,10 @@ export async function loadMetadata(): Promise<ProjectMetadata[]> {
   return files
     .map((file) => matter(file).data)
     .sort((f1, f2) => {
-      const d1 = new Date(f1.date);
-      const d2 = new Date(f2.date);
-      return Number(d2) - Number(d1);
+      // Undated projects go last.
+      const d1 = f1.startDate ? Number(new Date(f1.startDate)) : 0;
+      const d2 = f2.startDate ? Number(new Date(f2.startDate)) : 0;
+      return d2 - d1;
     });
 }
 

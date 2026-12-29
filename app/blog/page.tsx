@@ -1,56 +1,36 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-
+import Prompt from "@/components/Prompt";
 import { loadAllPosts } from "@/lib/blog";
-import { BlogMetadata } from "@/types/Blog";
+import type { Metadata } from "next";
 
-function BlogRow({ blog }: { blog: BlogMetadata }) {
-  const { title, description, date, link } = blog;
-
-  return (
-    <Card className="w-10/12 bg-zinc-900 text-white my-4 max-w-full">
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{date}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-2">
-          <CardDescription className="col-span-1 grid place-items-center">
-            {description}
-          </CardDescription>
-        </div>
-        {link ? (
-          <Button>
-            <Link href={link} target="_blank" className="text-white">
-              Read More
-            </Link>
-          </Button>
-        ) : (
-          <></>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
+export const metadata: Metadata = { title: "Blog" };
 
 export default async function Blog() {
-  const blogPosts = await loadAllPosts();
+  const posts = await loadAllPosts();
 
   return (
-    <div className="w-full min-w-full grid place-items-center">
-      <h1 className="text-4xl text-blue-500">Blog</h1>
-      <div className="my-2">
-        {blogPosts.length < 1 ? <p>No posts yet!</p> : blogPosts.map((post, idx) => (
-          <BlogRow key={idx} blog={post} />
-        ))}
-      </div>
-    </div>
+    <section className="column">
+      <Prompt command="ls blog/" label="Blog" as="h1" />
+      {posts.length === 0 ? (
+        <p className="text-sm text-dim">No posts yet.</p>
+      ) : (
+        <ul className="divide-y divide-line border-y border-line">
+          {posts.map((post) => (
+            <li key={post.title} className="py-4">
+              <h2 className="font-bold">
+                {post.link ? (
+                  <a href={post.link} target="_blank" rel="noopener" className="link">
+                    {post.title}
+                  </a>
+                ) : (
+                  post.title
+                )}
+              </h2>
+              <p className="text-xs text-dim">{post.date}</p>
+              <p className="mt-1 text-sm leading-relaxed text-dim">{post.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

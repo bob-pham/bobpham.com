@@ -1,49 +1,30 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { useMDXComponents } from "@/mdx-components";
-import remarkGfm from "remark-gfm";
-import rehypeStarryNight from "rehype-starry-night";
+import Markdown from "@/components/Markdown";
 import ProjectHeader from "@/components/ProjectHeader";
 import { getBlog, loadBlog } from "@/lib/blog";
 
-function RenderMDX({ content }: { content: string }) {
-  const components = useMDXComponents();
-  return (
-    <MDXRemote
-      source={content}
-      components={components}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeStarryNight],
-        },
-      }}
-    />
-  );
-}
-
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const blog = await loadBlog(slug);
+  const { data, content } = await loadBlog(slug);
 
   return (
-    <>
+    <article className="column">
       <ProjectHeader
-        name={blog.data.title}
-        logo={blog.data.logo}
-        tech={blog.data.tech}
-        gitLink={blog.data.gitLink}
-        demo={blog.data.demoVideo}
-        startDate={blog.data.startDate}
-        endDate={blog.data.endDate}
+        name={data.title}
+        logo={data.logo}
+        tech={data.tech}
+        gitLink={data.gitLink}
+        demo={data.demoVideo}
+        startDate={data.startDate}
+        endDate={data.endDate}
       />
-      <RenderMDX content={blog.content} />
-    </>
+      <Markdown source={content} />
+    </article>
   );
 }
 
 export async function generateStaticParams() {
-  const projects = await getBlog();
-  return projects.map((project) => ({ slug: project.slug }));
+  const posts = await getBlog();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export const dynamicParams = false;

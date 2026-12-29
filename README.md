@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# bobpham.com
 
-## Getting Started
+Personal portfolio, styled as a terminal window. Next.js, Tailwind and markdown.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Check
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run check        # lint, typecheck, unit tests
+npm run test:e2e     # builds and runs browser tests
+npx playwright install chromium   # once, before the first browser test run
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content
 
-## Learn More
+- `content/projects/<slug>.md`: one file per project. `link` must equal `<slug>`.
+- `content/experience/<slug>.md`: job write-ups. The summary rows live in `components/JobHistory.tsx`.
+- `content/aboutme.md`: the about page.
+- `content/blog/`: posts.
 
-To learn more about Next.js, take a look at the following resources:
+## Font
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+JetBrainsMono Nerd Font (OFL, see `app/fonts/OFL.txt`), subsetted by `scripts/subset-font.sh`.
+To use a new icon, add it to `components/Icon.tsx` and rerun the script.

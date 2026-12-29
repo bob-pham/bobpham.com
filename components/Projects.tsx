@@ -1,61 +1,43 @@
-import React from "react";
-import GitHubCalendar from "react-github-calendar";
-import { BentoGrid, BentoGridItem } from "./ui/bento-grid";
-import { Button } from "./ui/button";
-import Image from "next/image";
 import { loadMetadata } from "@/lib/projects";
+import Image from "next/image";
+import Link from "next/link";
+import ContributionGraph from "./ContributionGraph";
+import Prompt from "./Prompt";
+import TechList from "./TechList";
 
-const Header = ({ logo }: { logo: string | undefined }) => {
-  return (
-    <div className="grid place-items-center w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-600 to-neutral-500 p-1">
-      <Image
-        src={logo ? logo : "/projects/projects.png"}
-        alt="logo"
-        height={200}
-        width={200}
-        className="max-h-24 min-h-24 w-auto"
-      />
-    </div>
-  );
-};
-
-export default async function Projects() {
+export default async function Projects({ as = "h2" }: { as?: "h1" | "h2" }) {
   const projects = await loadMetadata();
+
   return (
-    <div className="text-white my-16 grid place-items-center w-11/12 max-w-full">
-      <h3 className="py-16 text-white sm:text-xl md:text-3xl lg:text-5xl font-bold text-center">
-        Projects
-      </h3>
-      <div className="grid place-items-center">
-        <div className="w-full max-w-[100%] overflow-x-hidden grid place-items-center place-self-center h-auto">
-        <GitHubCalendar username="bob-pham" />
-        </div>
-        <a href="https://github.com/bob-pham" target="_blank">
-          <Button className="border-white border m-8">
-            <Image
-              src="/logos/github_logo.png"
-              height={20}
-              width={20}
-              alt="Github"
-              className="bg-white rounded-full"
-            />{" "}
-            Github
-          </Button>
-        </a>
-      </div>
-      <BentoGrid className="w-11/12 mx-auto max-w-full">
-        {projects.map((project, i) => (
-          <BentoGridItem
-            key={i}
-            title={project.title}
-            description={project.description}
-            header={<Header logo={project.logo} />}
-            link={`projects/${project.link}`}
-            items={project.tech}
-            className={i === 3 || i === 6 ? "md:col-span-2" : ""}
-          />
+    <section>
+      <Prompt command="ls projects/" label="Projects" as={as} />
+      <ContributionGraph />
+      <ul className="mt-6 divide-y divide-line border-y border-line">
+        {projects.map((project) => (
+          <li key={project.link}>
+            <Link href={`/projects/${project.link}`} className="group flex items-start gap-4 py-4">
+              <span className="relative aspect-video w-[24%] shrink-0 overflow-hidden rounded-md border border-line bg-bar sm:w-[20%]">
+                <Image
+                  src={project.logo ?? "/projects/projects.png"}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1536px) 230px, (min-width: 640px) 16vw, 24vw"
+                  className="object-contain p-1"
+                />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-bold group-hover:text-accent">{project.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-dim">{project.description}</p>
+                {project.tech && (
+                  <div className="mt-2">
+                    <TechList tech={project.tech} />
+                  </div>
+                )}
+              </div>
+            </Link>
+          </li>
         ))}
-      </BentoGrid>
-    </div>
+      </ul>
+    </section>
   );
 }

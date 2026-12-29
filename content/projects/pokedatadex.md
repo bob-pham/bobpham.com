@@ -24,13 +24,7 @@ to keep track of, in addition to actions that players may do in-game. As such,
 players can keep track of what they have accomplished within the game, as well
 as compare with other players. Created as part of CPSC 304
 
-<div className="grid place-items-center">
-    <a href="https://www.students.cs.ubc.ca/~bobpham/PokeDataDex.php?">
-    <button className="bg-zinc-950 border border-white rounded-3xl px-3 text-white">
-            Try It Here!
-    </button>
-    </a>
-</div>
+[Try it here!](https://www.students.cs.ubc.ca/~bobpham/PokeDataDex.php?)
 
 ### Development + Implementation
 
